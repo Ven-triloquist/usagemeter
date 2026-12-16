@@ -13,6 +13,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import dev.usagemeter.AppLog
+import dev.usagemeter.Updater
 import dev.usagemeter.data.AppPrefs
 import java.util.concurrent.TimeUnit
 
@@ -20,6 +21,8 @@ import java.util.concurrent.TimeUnit
 class UsageWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result {
         Refresher.refresh(applicationContext, inputData.getString(KEY_TRIGGER) ?: "background")
+        // Piggyback the update check (at most every 12 hours) on the regular refresh.
+        runCatching { Updater.backgroundCheck(applicationContext) }
         // A failure is stored and shown; retrying sooner than the next run would only hammer claude.ai.
         return Result.success()
     }

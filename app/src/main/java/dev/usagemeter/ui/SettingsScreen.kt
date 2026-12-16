@@ -65,6 +65,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import dev.usagemeter.AppLog
 import dev.usagemeter.R
+import dev.usagemeter.Updater
 import dev.usagemeter.auth.AuthStore
 import dev.usagemeter.data.AppPrefs
 import dev.usagemeter.data.UsageFormat
@@ -75,7 +76,6 @@ import dev.usagemeter.work.Refresher
 import dev.usagemeter.work.UsageWorker
 import kotlinx.coroutines.launch
 
-private const val RELEASES_URL = "https://github.com/Ven-triloquist/usagemeter/releases/latest"
 
 @Suppress("DEPRECATION") // LocalLifecycleOwner moved packages; this one ships with the Compose BOM in use.
 @OptIn(ExperimentalMaterial3Api::class)
@@ -134,7 +134,17 @@ fun SettingsScreen(onBack: () -> Unit, onLog: () -> Unit, onSignIn: () -> Unit, 
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { pad ->
+        val upState = Updater.state.value
+        val updateFirst = upState is Updater.State.Available || upState is Updater.State.Downloading ||
+            upState == Updater.State.Installing
         LazyColumn(contentPadding = pad) {
+            // A waiting update goes to the top, so "Update now" from the pop-up or notification lands on it.
+            if (updateFirst) {
+                item(key = "updates-header") { SectionHeader(stringResource(R.string.updates)) }
+                item(key = "updates") { UpdateSection(appVersion(ctx), resumeTick) }
+                item { HorizontalDivider(Modifier.padding(top = 8.dp)) }
+            }
+
             // ---- Account ----
             item { SectionHeader(stringResource(R.string.section_account)) }
             item {
@@ -333,20 +343,16 @@ fun SettingsScreen(onBack: () -> Unit, onLog: () -> Unit, onSignIn: () -> Unit, 
             }
             item {
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.updates)) },
-                    supportingContent = { Text(stringResource(R.string.updates_desc)) },
-                    modifier = Modifier.clickable {
-                        ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES_URL)))
-                    },
-                )
-            }
-            item {
-                ListItem(
                     headlineContent = { Text(stringResource(R.string.log_title)) },
                     supportingContent = { Text(stringResource(R.string.log_desc)) },
                     trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
                     modifier = Modifier.clickable(onClick = onLog),
                 )
+            }
+            if (!updateFirst) {
+                item { HorizontalDivider(Modifier.padding(top = 8.dp)) }
+                item(key = "updates-header") { SectionHeader(stringResource(R.string.updates)) }
+                item(key = "updates") { UpdateSection(appVersion(ctx), resumeTick) }
             }
             item {
                 Text(

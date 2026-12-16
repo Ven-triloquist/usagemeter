@@ -3,7 +3,13 @@ package dev.usagemeter.ui
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.derivedStateOf
+import dev.usagemeter.Updater
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -104,13 +110,23 @@ fun HomeScreen(onSettings: () -> Unit, onSignIn: () -> Unit) {
     val lastFailed = state.error != null && state.errorAt >= state.fetchedAt
     val notifStatus = remember(notify, state.fetchedAt, state.errorAt) { UsageNotification.status(ctx) }
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 24.dp
+    val update = Updater.state.value
+    val listState = rememberLazyListState()
+    // Once the hero scrolls away, a strip behind the status bar keeps the clock and icons readable.
+    val scrolled by remember {
+        derivedStateOf { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 24 }
+    }
+    val scrim by animateColorAsState(
+        if (scrolled) MaterialTheme.colorScheme.background else Color.Transparent,
+        label = "scrim",
+    )
 
     PullToRefreshBox(
         isRefreshing = running && snap != null,
         onRefresh = { scope.launch { Refresher.refresh(ctx, "pull") } },
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
     ) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottom)) {
+        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = bottom)) {
             item(key = "hero") {
                 Hero(
                     session = snap?.session,
@@ -130,6 +146,16 @@ fun HomeScreen(onSettings: () -> Unit, onSignIn: () -> Unit) {
                         text = errorShort(ctx, error),
                         action = stringResource(if (needsSignIn(error)) R.string.sign_in_again else R.string.try_again),
                         onAction = if (needsSignIn(error)) onSignIn else refresh,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
+                    )
+                }
+            } else if (update is Updater.State.Available) {
+                item(key = "update-banner") {
+                    Banner(
+                        text = stringResource(R.string.update_banner, update.release.version),
+                        action = stringResource(R.string.update_now),
+                        onAction = onSettings,
+                        problem = false,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
                     )
                 }
@@ -163,7 +189,13 @@ fun HomeScreen(onSettings: () -> Unit, onSignIn: () -> Unit) {
                     if (snap.others.isNotEmpty()) {
                         item(key = "others-header") { SectionHeader(stringResource(R.string.other_limits)) }
                         items(snap.others, key = { "meter-" + it.key }) { m ->
-                            MeterBlock(meter = m, label = meterLabel(ctx, m.key), now = now, big = false)
+                            MeterBlock(
+                                meter = m,
+                                label = meterLabel(ctx, m.key),
+                                now = now,
+                                big = false,
+                                note = if (isKnownMeter(m.key)) null else stringResource(R.string.meter_code_name, m.key),
+                            )
                         }
                     }
                     if (snap.breakdown.isNotEmpty()) {
@@ -191,6 +223,12 @@ fun HomeScreen(onSettings: () -> Unit, onSignIn: () -> Unit) {
                 else -> item(key = "skeleton") { WeekSkeleton() }
             }
         }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .windowInsetsTopHeight(WindowInsets.statusBars)
+                .drawBehind { drawRect(scrim) }
+        )
     }
 }
 
@@ -310,7 +348,7 @@ private fun Ring(percent: Float?) {
 // ---------- Meters ----------
 
 @Composable
-private fun MeterBlock(meter: Meter, label: String?, now: Instant, big: Boolean) {
+private fun MeterBlock(meter: Meter, label: String?, now: Instant, big: Boolean, note: String? = null) {
     val ctx = LocalContext.current
     val dark = isSystemInDarkTheme()
     val level = UsageFormat.level(meter.percent)
@@ -358,6 +396,9 @@ private fun MeterBlock(meter: Meter, label: String?, now: Instant, big: Boolean)
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        if (note != null) {
+            Text(note, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

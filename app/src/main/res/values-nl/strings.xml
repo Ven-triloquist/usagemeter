@@ -125,7 +125,6 @@
     <string name="language">Taal</string>
     <string name="language_desc">English of Nederlands, los van de taal van je telefoon</string>
     <string name="updates">Updates</string>
-    <string name="updates_desc">Opent de nieuwste versie op GitHub</string>
     <string name="log_title">Logboek</string>
     <string name="log_desc">Wat de app deed en wat claude.ai antwoordde. Bewaar het om mee te sturen bij een probleem.</string>
     <string name="about_endpoints">UsageMeter leest dezelfde cijfers als de gebruikspagina in de instellingen van claude.ai, via de eigen, onofficiële verbindingen van de website. Het kan stoppen met werken als claude.ai iets verandert. Je inlog blijft versleuteld op deze telefoon en gaat alleen naar claude.ai.</string>
@@ -146,4 +145,25 @@
     <string name="log_save_failed">Logboek bewaren mislukt</string>
     <string name="log_clear">Logboek wissen</string>
     <string name="log_empty">Nog niets gelogd</string>
+
+    <!-- Updates -->
+    <string name="updates_body">Geïnstalleerd: versie %1$s. UsageMeter downloadt nieuwe versies van GitHub en installeert ze over deze heen. Je blijft ingelogd en de download wordt daarna verwijderd.</string>
+    <string name="check_updates">Zoeken naar updates</string>
+    <string name="checking_updates">Zoeken naar updates…</string>
+    <string name="up_to_date">Je hebt de nieuwste versie.</string>
+    <string name="update_available">Versie %1$s is beschikbaar</string>
+    <string name="update_now">Nu bijwerken</string>
+    <string name="downloading_update">Versie %1$s downloaden… %2$d%%</string>
+    <string name="installing_update">Installeren… Android vraagt misschien om te bevestigen.</string>
+    <string name="update_failed">Bijwerken is niet gelukt: %1$s</string>
+    <string name="allow_installs">Android heeft één keer je toestemming nodig: zet op het volgende scherm “Toestaan van deze bron” aan, kom terug en tik op Nu bijwerken.</string>
+    <string name="allow_installs_button">Updates toestaan</string>
+    <string name="open_github">Releaseopmerkingen op GitHub</string>
+    <string name="update_banner">UsageMeter %1$s is beschikbaar</string>
+    <string name="channel_updates">Updates</string>
+    <string name="update_dialog_title">Update beschikbaar</string>
+    <string name="update_dialog_text">Versie %1$s staat klaar om te installeren.</string>
+    <string name="later">Later</string>
+    <string name="meter_unknown">Limiet zonder naam</string>
+    <string name="meter_code_name">Codenaam bij claude.ai: %1$s</string>
 </resources>

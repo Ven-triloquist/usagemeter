@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+- **Readable in dark mode**: the week number, other limits and the breakdown were black on dark; they now use the normal text colour.
+- **Status bar stays clear**: when you scroll, a strip behind the clock and icons keeps them from running into the header.
+- **Unnamed limits**: limits claude.ai only sends with an internal code name now say “Unnamed limit” and show that code name underneath.
+- **Updates from inside the app**: Settings → Updates downloads and installs new versions. You also get a pop-up on the home screen and, at most once per version, a notification.
+
 ## 0.1.0
 - **Sign in to claude.ai** inside the app; your sign-in is stored encrypted on the phone.
 - **Session ring and weekly meter** with reset times, plus any extra limits claude.ai reports.

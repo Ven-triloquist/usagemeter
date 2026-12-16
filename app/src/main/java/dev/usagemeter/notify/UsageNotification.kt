@@ -27,6 +27,8 @@ import kotlin.math.roundToInt
 object UsageNotification {
     private const val CHANNEL = "usage"
     private const val ID = 1
+    private const val CHANNEL_UPDATES = "updates"
+    private const val UPDATE_ID = 2
 
     fun createChannel(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
@@ -34,6 +36,31 @@ object UsageNotification {
         channel.description = ctx.getString(R.string.channel_usage_desc)
         channel.setShowBadge(false)
         nm.createNotificationChannel(channel)
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_UPDATES, ctx.getString(R.string.channel_updates), NotificationManager.IMPORTANCE_DEFAULT)
+        )
+    }
+
+    /** "UsageMeter X is available": tapping it opens Settings → Updates. False if notifications are blocked. */
+    fun updateAvailable(ctx: Context, version: String): Boolean {
+        if (ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return false
+        if (!nm.areNotificationsEnabled()) return false
+        val open = PendingIntent.getActivity(
+            ctx, UPDATE_ID,
+            Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_UPDATES, true)
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val n = Notification.Builder(ctx, CHANNEL_UPDATES)
+            .setSmallIcon(R.drawable.ic_stat_meter)
+            .setContentTitle(ctx.getString(R.string.update_dialog_title))
+            .setContentText(ctx.getString(R.string.update_banner, version))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        nm.notify(UPDATE_ID, n)
+        return true
     }
 
     enum class Status { OFF, SHOWING, NO_PERMISSION, BLOCKED }

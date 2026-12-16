@@ -46,5 +46,10 @@ max taps to any core screen: 2
 ## Decisions and exceptions
 - 2026-12-16 No foreground service for the notification: it's re-posted at every refresh, so
   a swipe-away comes back at the next one, without keeping the app running all day.
+- 2026-12-16 (0.2.0) Every screen sits in a Surface(background) so plain Text gets onBackground;
+  0.1.0 had black text on the dark home screen. Home draws a background-coloured strip behind
+  the status bar once the hero has scrolled away.
+- 2026-12-16 (0.2.0) Unknown meter keys (e.g. maple_sundial) show as "Unnamed limit" with the
+  code name as a caption, until Ven tells us what claude.ai's own page calls them.
 - 2026-12-16 Widget shows reset clock times ("Resets 17:30"), not countdowns, because it only
   redraws at refresh time; the app and the notification show live countdowns.

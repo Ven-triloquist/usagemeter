@@ -15,7 +15,7 @@ screen, in a home-screen widget, and optionally in a silent notification.
   without notice, and automated access to them isn't something Anthropic supports.
 - Refreshes: when you open the app or pull down, from the widget's button, when you unlock
   the phone (at most every 5 minutes), and in the background every 15, 30 or 60 minutes.
-- Nothing is sent anywhere except claude.ai.
+- Nothing is sent anywhere except claude.ai. The app also asks GitHub for new versions of itself (Settings → Updates).
 
 ## Install
 1. On your phone, open the **latest release** on the Releases page and download `UsageMeter-<version>.apk`.

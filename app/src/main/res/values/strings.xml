@@ -127,7 +127,6 @@
     <string name="language">Language</string>
     <string name="language_desc">English or Nederlands, separate from the phone’s language</string>
     <string name="updates">Updates</string>
-    <string name="updates_desc">Opens the latest release on GitHub</string>
     <string name="log_title">Log</string>
     <string name="log_desc">What the app did and what claude.ai answered. Save it to send with a bug report.</string>
     <string name="about_endpoints">UsageMeter reads the same numbers as the Usage page in claude.ai’s settings, through the website’s own unofficial connections. It may stop working when claude.ai changes. Your sign-in stays encrypted on this phone and is only ever sent to claude.ai.</string>
@@ -148,4 +147,25 @@
     <string name="log_save_failed">Couldn’t save the log</string>
     <string name="log_clear">Clear log</string>
     <string name="log_empty">Nothing logged yet</string>
+
+    <!-- Updates -->
+    <string name="updates_body">Installed: version %1$s. UsageMeter downloads new versions from GitHub and installs them over this one. You stay signed in, and the download is deleted afterwards.</string>
+    <string name="check_updates">Check for updates</string>
+    <string name="checking_updates">Checking for updates…</string>
+    <string name="up_to_date">You have the latest version.</string>
+    <string name="update_available">Version %1$s is available</string>
+    <string name="update_now">Update now</string>
+    <string name="downloading_update">Downloading version %1$s… %2$d%%</string>
+    <string name="installing_update">Installing… Android may ask you to confirm.</string>
+    <string name="update_failed">Update didn’t work: %1$s</string>
+    <string name="allow_installs">Android needs your permission once: switch on “Allow from this source” on the next screen, come back and tap Update now.</string>
+    <string name="allow_installs_button">Allow updates</string>
+    <string name="open_github">Release notes on GitHub</string>
+    <string name="update_banner">UsageMeter %1$s is available</string>
+    <string name="channel_updates">Updates</string>
+    <string name="update_dialog_title">Update available</string>
+    <string name="update_dialog_text">Version %1$s is ready to install.</string>
+    <string name="later">Later</string>
+    <string name="meter_unknown">Unnamed limit</string>
+    <string name="meter_code_name">claude.ai’s code name: %1$s</string>
 </resources>

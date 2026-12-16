@@ -14,8 +14,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -65,10 +67,16 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier) {
 
 /** One-line banner for something that needs Ven's action, with the button that fixes it. */
 @Composable
-fun Banner(text: String, action: String?, onAction: () -> Unit, modifier: Modifier = Modifier) {
+fun Banner(
+    text: String,
+    action: String?,
+    onAction: () -> Unit,
+    modifier: Modifier = Modifier,
+    problem: Boolean = true,
+) {
     Surface(
-        color = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        color = if (problem) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = if (problem) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurface,
         shape = MaterialTheme.shapes.medium,
         modifier = modifier.fillMaxWidth(),
     ) {
@@ -77,7 +85,11 @@ fun Banner(text: String, action: String?, onAction: () -> Unit, modifier: Modifi
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(Icons.Default.Warning, contentDescription = null)
+            Icon(
+                if (problem) Icons.Default.Warning else Icons.Default.Refresh,
+                contentDescription = null,
+                tint = if (problem) LocalContentColor.current else MaterialTheme.colorScheme.primary,
+            )
             Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
             if (action != null) TextButton(onClick = onAction) { Text(action) }
         }
@@ -111,14 +123,21 @@ fun errorLong(ctx: Context, e: RefreshError): String = ctx.getString(
 /** Errors that only a new sign-in fixes. */
 fun needsSignIn(e: RefreshError?) = e == RefreshError.SIGNED_OUT || e == RefreshError.BLOCKED || e == RefreshError.NO_ORG
 
-/** Name for an extra meter such as seven_day_opus. */
-fun meterLabel(ctx: Context, key: String): String = when (key) {
-    "seven_day_opus" -> ctx.getString(R.string.meter_opus)
-    "seven_day_sonnet" -> ctx.getString(R.string.meter_sonnet)
-    "seven_day_oauth_apps" -> ctx.getString(R.string.meter_apps)
-    "seven_day_cowork" -> ctx.getString(R.string.meter_cowork)
-    else -> key.replace('_', ' ').replaceFirstChar { it.uppercase() }
-}
+private val knownMeters = mapOf(
+    "seven_day_opus" to R.string.meter_opus,
+    "seven_day_sonnet" to R.string.meter_sonnet,
+    "seven_day_oauth_apps" to R.string.meter_apps,
+    "seven_day_cowork" to R.string.meter_cowork,
+)
+
+fun isKnownMeter(key: String) = key in knownMeters
+
+/**
+ * Name for an extra meter such as seven_day_opus. claude.ai also sends internal code names
+ * (seen: "maple_sundial") that say nothing; those show as "Unnamed limit" plus the code name.
+ */
+fun meterLabel(ctx: Context, key: String): String =
+    knownMeters[key]?.let { ctx.getString(it) } ?: ctx.getString(R.string.meter_unknown)
 
 /** Name for a row in the weekly breakdown; unknown rows keep claude.ai's own label. */
 fun sourceLabel(ctx: Context, key: String, raw: String): String = when (key) {

@@ -138,9 +138,24 @@ fun HomeScreen(onSettings: () -> Unit, onSignIn: () -> Unit) {
                 )
             }
 
-            // One banner at a time, the most important first.
+            // One banner at a time, the most important first. An update that's under way comes
+            // first, because Ven just tapped Update now and wants to see it moving.
             val error = state.error
-            if (snap != null && lastFailed && error != null) {
+            if (update is Updater.State.Downloading || update is Updater.State.Installing) {
+                item(key = "update-progress") {
+                    Banner(
+                        text = if (update is Updater.State.Downloading) {
+                            stringResource(R.string.downloading_update, update.release.version, update.percent)
+                        } else {
+                            stringResource(R.string.installing_update)
+                        },
+                        action = null,
+                        onAction = {},
+                        problem = false,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
+                    )
+                }
+            } else if (snap != null && lastFailed && error != null) {
                 item(key = "error-banner") {
                     Banner(
                         text = errorShort(ctx, error),
@@ -154,8 +169,17 @@ fun HomeScreen(onSettings: () -> Unit, onSignIn: () -> Unit) {
                     Banner(
                         text = stringResource(R.string.update_banner, update.release.version),
                         action = stringResource(R.string.update_now),
-                        onAction = onSettings,
+                        onAction = { Updater.start(ctx, update.release) },
                         problem = false,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
+                    )
+                }
+            } else if (update is Updater.State.Failed) {
+                item(key = "update-failed") {
+                    Banner(
+                        text = stringResource(R.string.update_failed, update.message),
+                        action = stringResource(R.string.try_again),
+                        onAction = { Updater.check(ctx) },
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
                     )
                 }

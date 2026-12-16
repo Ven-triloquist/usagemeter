@@ -40,8 +40,15 @@ class MainActivity : ComponentActivity() {
         if (intent.getBooleanExtra(EXTRA_UPDATES, false)) openUpdates.value = true
     }
 
+    override fun onPause() {
+        super.onPause()
+        Updater.foreground = false
+    }
+
     override fun onResume() {
         super.onResume()
+        // Continues an update that waited for "Allow from this source" or for Android's install prompt.
+        Updater.onAppVisible(this)
         // Fresh numbers whenever the app comes to the front, unless they're less than a minute old.
         if (AuthStore.isSignedIn() && System.currentTimeMillis() - UsageStore.state.value.lastAttemptAt > 60_000) {
             lifecycleScope.launch { Refresher.refresh(this@MainActivity, "open") }

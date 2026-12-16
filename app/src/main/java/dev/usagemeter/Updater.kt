@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings
 import androidx.compose.runtime.mutableStateOf
 import dev.usagemeter.notify.UsageNotification
 import kotlinx.coroutines.CoroutineScope
@@ -19,9 +21,10 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * In-app updates from the public GitHub releases: checks the latest release, downloads its APK
- * into the app's cache, hands it to Android's installer and deletes it again. Nothing is left in
- * Downloads. Android refuses an APK signed with another key, and this class checks that too.
+ * In-app updates from the public GitHub releases. One tap on "Update now" ([start]) does it all:
+ * download the APK into the app's cache (in the background, with a progress notification), hand it
+ * to Android's installer, and delete the file as soon as the installer has its own copy. Nothing
+ * is left in Downloads. Android refuses an APK signed with another key, and this class checks that too.
  */
 object Updater {
     private const val LATEST = "https://api.github.com/repos/Ven-triloquist/usagemeter/releases/latest"
@@ -45,6 +48,15 @@ object Updater {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var lastRelease: Release? = null
+
+    /** True while MainActivity is on screen: only then may the app open Android's install prompt itself. */
+    @Volatile var foreground = false
+
+    /** An update that waits for "Allow from this source"; it continues when the app is back in front. */
+    private var waitingForPermission: Release? = null
+
+    /** Android's install prompt, kept when it arrived while the app was in the background. */
+    private var pendingConfirm: Intent? = null
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("updater", Context.MODE_PRIVATE)
 
@@ -203,8 +215,47 @@ object Updater {
         dir(ctx).deleteRecursively()
     }
 
+    /**
+     * What every "Update now" button calls. Downloads and installs straight away; if Android first
+     * needs "Allow from this source", opens that screen and carries on by itself afterwards.
+     */
+    fun start(ctx: Context, rel: Release) {
+        val s = state.value
+        if (s is State.Downloading || s is State.Installing) return
+        if (ctx.packageManager.canRequestPackageInstalls()) {
+            update(ctx, rel)
+        } else {
+            waitingForPermission = rel
+            AppLog.add("Update ${rel.version}: asking for the install permission first")
+            ctx.startActivity(
+                Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + ctx.packageName))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        }
+    }
+
+    /** From MainActivity.onResume: continue an update that waited for the permission or the prompt. */
+    fun onAppVisible(ctx: Context) {
+        foreground = true
+        waitingForPermission?.let { rel ->
+            waitingForPermission = null
+            if (ctx.packageManager.canRequestPackageInstalls()) {
+                AppLog.add("Install permission given; update ${rel.version} continues")
+                update(ctx, rel)
+            } else {
+                AppLog.add("Install permission not given; update waits")
+            }
+        }
+        pendingConfirm?.let { confirm ->
+            pendingConfirm = null
+            UsageNotification.cancelUpdate(ctx)
+            runCatching { ctx.startActivity(confirm) }
+                .onFailure { AppLog.add("Install prompt didn’t open: ${it.message}") }
+        }
+    }
+
     /** Downloads the release and starts the install. Android may ask you to confirm. */
-    fun update(ctx: Context, rel: Release) {
+    private fun update(ctx: Context, rel: Release) {
         val app = ctx.applicationContext
         lastRelease = rel
         state.value = State.Downloading(rel, 0)
@@ -213,11 +264,17 @@ object Updater {
                 val file = withContext(Dispatchers.IO) { download(app, rel) }
                 verify(app, file)
                 state.value = State.Installing
+                // Progress notice off before the installer answers, so its "Tap to install" stays.
+                UsageNotification.cancelUpdate(app)
                 AppLog.add("Update ${rel.version} downloaded (${file.length() / 1024} KB); starting install")
                 withContext(Dispatchers.IO) { install(app, file) }
+                // The installer copied the APK into its own session, so ours can go right away.
+                cleanup(app)
+                AppLog.add("Downloaded APK deleted")
             } catch (e: Exception) {
                 AppLog.add("Update failed: ${e.message}")
                 cleanup(app)
+                UsageNotification.cancelUpdate(app)
                 state.value = State.Failed(e.message ?: e.javaClass.simpleName)
             }
         }
@@ -248,6 +305,7 @@ object Updater {
                         if (pct != shown) {
                             shown = pct
                             withContext(Dispatchers.Main) { state.value = State.Downloading(rel, pct) }
+                            if (pct % 5 == 0) UsageNotification.updateProgress(ctx, rel.version, pct)
                         }
                     }
                 }
@@ -294,28 +352,44 @@ object Updater {
         }
     }
 
+    /** The install ended one way or another: no file, no prompt, no notification left behind. */
+    private fun done(ctx: Context) {
+        cleanup(ctx)
+        pendingConfirm = null
+        UsageNotification.cancelUpdate(ctx)
+    }
+
     internal fun onResult(ctx: Context, intent: Intent) {
         when (val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
-                // Android's own "Do you want to update this app?" screen.
-                val confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
-                confirm?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                if (confirm != null) ctx.startActivity(confirm)
+                // Android's own "Do you want to update this app?" screen. Android only lets the app
+                // open it while the app is on screen; otherwise a "Tap to install" notification
+                // carries it, and it also opens as soon as the app comes back to the front.
+                val confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java) ?: return
+                confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                val opened = foreground && runCatching { ctx.startActivity(confirm) }.isSuccess
+                if (opened) {
+                    AppLog.add("Install prompt opened")
+                } else {
+                    pendingConfirm = confirm
+                    val shown = UsageNotification.updateReady(ctx, lastRelease?.version ?: "", confirm)
+                    AppLog.add("Install prompt waits for the app; notification ${if (shown) "shown" else "NOT shown (blocked)"}")
+                }
             }
             PackageInstaller.STATUS_SUCCESS -> {
                 AppLog.add("Update installed")
-                cleanup(ctx)
+                done(ctx)
                 state.value = State.Idle
             }
             PackageInstaller.STATUS_FAILURE_ABORTED -> {
                 AppLog.add("Update cancelled")
-                cleanup(ctx)
+                done(ctx)
                 state.value = lastRelease?.let { State.Available(it) } ?: State.Idle
             }
             else -> {
                 val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "status $status"
                 AppLog.add("Update failed: $msg")
-                cleanup(ctx)
+                done(ctx)
                 state.value = State.Failed(msg)
             }
         }
@@ -334,6 +408,7 @@ class PackageReplacedReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         Updater.cleanup(ctx)
+        UsageNotification.cancelUpdate(ctx)
         AppLog.add("App updated to ${Updater.installed(ctx)}")
         if (dev.usagemeter.auth.AuthStore.isSignedIn()) dev.usagemeter.work.UsageWorker.schedule(ctx)
     }

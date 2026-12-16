@@ -2,7 +2,6 @@ package dev.usagemeter.ui
 
 import android.content.Intent
 import android.net.Uri
-import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -68,13 +67,7 @@ fun UpdateSection(version: String, resumeTick: Int) {
                     )
                 }
                 Button(
-                    onClick = {
-                        if (ctx.packageManager.canRequestPackageInstalls()) {
-                            Updater.update(ctx, st.release)
-                        } else {
-                            ctx.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + ctx.packageName)))
-                        }
-                    },
+                    onClick = { Updater.start(ctx, st.release) },
                     colors = ButtonDefaults.buttonColors(containerColor = OnHero.text, contentColor = Brand.Secondary),
                     modifier = Modifier.padding(top = 10.dp),
                 ) { Text(stringResource(if (mayInstall) R.string.update_now else R.string.allow_installs_button)) }

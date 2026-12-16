@@ -41,26 +41,67 @@ object UsageNotification {
         )
     }
 
+    /** The notification manager, or null when UsageMeter may not post notifications. */
+    private fun poster(ctx: Context): NotificationManager? {
+        if (ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return null
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return null
+        return if (nm.areNotificationsEnabled()) nm else null
+    }
+
+    private fun openUpdates(ctx: Context) = PendingIntent.getActivity(
+        ctx, UPDATE_ID,
+        Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_UPDATES, true)
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
     /** "UsageMeter X is available": tapping it opens Settings → Updates. False if notifications are blocked. */
     fun updateAvailable(ctx: Context, version: String): Boolean {
-        if (ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
-        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return false
-        if (!nm.areNotificationsEnabled()) return false
-        val open = PendingIntent.getActivity(
-            ctx, UPDATE_ID,
-            Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_UPDATES, true)
-                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
+        val nm = poster(ctx) ?: return false
         val n = Notification.Builder(ctx, CHANNEL_UPDATES)
             .setSmallIcon(R.drawable.ic_stat_meter)
             .setContentTitle(ctx.getString(R.string.update_dialog_title))
             .setContentText(ctx.getString(R.string.update_banner, version))
-            .setContentIntent(open)
+            .setContentIntent(openUpdates(ctx))
             .setAutoCancel(true)
             .build()
         nm.notify(UPDATE_ID, n)
         return true
+    }
+
+    /** Silent progress while an update downloads, so it's fine to leave the app meanwhile. */
+    fun updateProgress(ctx: Context, version: String, percent: Int) {
+        val nm = poster(ctx) ?: return
+        val n = Notification.Builder(ctx, CHANNEL_UPDATES)
+            .setSmallIcon(R.drawable.ic_stat_meter)
+            .setContentTitle(ctx.getString(R.string.downloading_update, version, percent))
+            .setProgress(100, percent, false)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setSilent(true)
+            .setShowWhen(false)
+            .setContentIntent(openUpdates(ctx))
+            .build()
+        nm.notify(UPDATE_ID, n)
+    }
+
+    /** "Tap to install": carries Android's install prompt when the download finished in the background. */
+    fun updateReady(ctx: Context, version: String, confirm: Intent): Boolean {
+        val nm = poster(ctx) ?: return false
+        val tap = PendingIntent.getActivity(ctx, UPDATE_ID + 1, confirm, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val n = Notification.Builder(ctx, CHANNEL_UPDATES)
+            .setSmallIcon(R.drawable.ic_stat_meter)
+            .setContentTitle(ctx.getString(R.string.update_ready_title))
+            .setContentText(ctx.getString(R.string.update_ready_text, version))
+            .setContentIntent(tap)
+            .setAutoCancel(true)
+            .build()
+        nm.notify(UPDATE_ID, n)
+        return true
+    }
+
+    fun cancelUpdate(ctx: Context) {
+        ctx.getSystemService(NotificationManager::class.java)?.cancel(UPDATE_ID)
     }
 
     enum class Status { OFF, SHOWING, NO_PERMISSION, BLOCKED }

@@ -97,6 +97,7 @@ fun App(openUpdates: Boolean, onUpdatesOpened: () -> Unit) {
 
     // Update pop-up: only on the home screen, once per version, never right after the
     // notification already brought Ven to Settings. Tapping outside only closes it for now.
+    // "Update now" starts the download right here; the home banner shows the progress.
     val up = Updater.state.value
     var closed by remember { mutableStateOf(false) }
     if (up is Updater.State.Available && !closed && !fromNotification && stack.last() == Screen.Home &&
@@ -119,7 +120,7 @@ fun App(openUpdates: Boolean, onUpdatesOpened: () -> Unit) {
             confirmButton = {
                 TextButton(onClick = {
                     closed = true
-                    push(Screen.Settings)
+                    Updater.start(ctx, up.release)
                 }) { Text(stringResource(R.string.update_now)) }
             },
             dismissButton = {

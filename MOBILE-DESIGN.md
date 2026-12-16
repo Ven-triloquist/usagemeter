@@ -51,5 +51,9 @@ max taps to any core screen: 2
   the status bar once the hero has scrolled away.
 - 2026-12-16 (0.2.0) Unknown meter keys (e.g. maple_sundial) show as "Unnamed limit" with the
   code name as a caption, until Ven tells us what claude.ai's own page calls them.
+- 2026-12-16 (0.2.1) Ven's update flow: one tap on any Update now downloads in the background
+  (silent progress notification + home banner), opens Android's install prompt (or a "Tap to
+  install" notification when the app is in the background) and deletes the APK once the
+  installer has its copy. The pop-up no longer sends Ven to Settings first.
 - 2026-12-16 Widget shows reset clock times ("Resets 17:30"), not countdowns, because it only
   redraws at refresh time; the app and the notification show live countdowns.

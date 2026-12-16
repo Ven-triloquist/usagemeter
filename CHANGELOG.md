@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+- **One tap to update**: Update now in the pop-up, on the home screen or in Settings starts the download straight away. You can keep using the phone; a silent notification shows the progress.
+- **Install prompt comes to you**: when the download is done, Android asks you to install. If you were in another app, a “Tap to install” notification opens it.
+- **No APK left behind**: the download is deleted as soon as Android’s installer has it.
+- **Allowing installs continues by itself**: after you switch on “Allow from this source” and come back, the update carries on without another tap.
+
 ## 0.2.0
 - **Readable in dark mode**: the week number, other limits and the breakdown were black on dark; they now use the normal text colour.
 - **Status bar stays clear**: when you scroll, a strip behind the clock and icons keeps them from running into the header.

@@ -156,13 +156,15 @@
     <string name="downloading_update">Versie %1$s downloaden… %2$d%%</string>
     <string name="installing_update">Installeren… Android vraagt misschien om te bevestigen.</string>
     <string name="update_failed">Bijwerken is niet gelukt: %1$s</string>
-    <string name="allow_installs">Android heeft één keer je toestemming nodig: zet op het volgende scherm “Toestaan van deze bron” aan, kom terug en tik op Nu bijwerken.</string>
+    <string name="allow_installs">Android heeft één keer je toestemming nodig: zet op het volgende scherm “Toestaan van deze bron” aan en kom terug. De update gaat dan vanzelf verder.</string>
     <string name="allow_installs_button">Updates toestaan</string>
     <string name="open_github">Releaseopmerkingen op GitHub</string>
     <string name="update_banner">UsageMeter %1$s is beschikbaar</string>
     <string name="channel_updates">Updates</string>
     <string name="update_dialog_title">Update beschikbaar</string>
     <string name="update_dialog_text">Versie %1$s staat klaar om te installeren.</string>
+    <string name="update_ready_title">Update klaar om te installeren</string>
+    <string name="update_ready_text">Tik om versie %1$s te installeren.</string>
     <string name="later">Later</string>
     <string name="meter_unknown">Limiet zonder naam</string>
     <string name="meter_code_name">Codenaam bij claude.ai: %1$s</string>

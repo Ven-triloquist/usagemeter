@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+*.apk
+*.keystore
+*.p12
+node_modules/
+# Bluetooth captures, logs and bug reports can contain personal data
+*.log
+bugreport*.zip
+# The signing key and its password live outside the repo
+password.txt

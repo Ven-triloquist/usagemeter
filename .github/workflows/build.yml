@@ -1,0 +1,77 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Catches string-file mistakes (bare apostrophes, missing translations) in seconds.
+      - name: Check strings
+        run: node tools/check-strings.mjs
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      # Sign with the same key every time, so a new APK installs over the old one.
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.USAGEMETER_KEYSTORE_B64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/usagemeter.p12"
+          echo "USAGEMETER_KEYSTORE=$RUNNER_TEMP/usagemeter.p12" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        env:
+          USAGEMETER_KEYSTORE_PASSWORD: ${{ secrets.USAGEMETER_KEYSTORE_PASSWORD }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Read version
+        run: |
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          cp app/build/outputs/apk/release/app-release.apk "UsageMeter-$VERSION.apk"
+
+      # Fails the build if the APK isn't signed with the UsageMeter key
+      # (an APK with another key would refuse to install as an update).
+      - name: Check signing certificate
+        run: |
+          set -o pipefail
+          APKSIGNER=$(ls "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs "UsageMeter-$VERSION.apk" | tee certs.txt
+          grep -qi "58a8ccb7bc7831cc002daf43ae3f5097bdb81ab657e56fdd372f1517ae25432c" certs.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UsageMeter-${{ env.VERSION }}
+          path: UsageMeter-${{ env.VERSION }}.apk
+
+      # One GitHub release per version (tag v<version>), notes from CHANGELOG.md.
+      # Pushing again without changing the version replaces that release's APK.
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="## $VERSION" '$0==v{p=1;next} /^## /{p=0} p' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "UsageMeter $VERSION" > notes.md
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release upload "v$VERSION" "UsageMeter-$VERSION.apk" --clobber
+            gh release edit "v$VERSION" --notes-file notes.md
+          else
+            gh release create "v$VERSION" "UsageMeter-$VERSION.apk" \
+              --title "UsageMeter $VERSION" --notes-file notes.md --latest
+          fi

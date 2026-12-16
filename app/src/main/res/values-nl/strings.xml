@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widget and notification -->
+    <string name="widget_name">Claude-gebruik</string>
+    <string name="widget_description">Sessie- en weekgebruik met een vernieuwknop</string>
+    <string name="widget_sign_in">Open UsageMeter om in te loggen</string>
+    <string name="channel_usage">Gebruik</string>
+    <string name="channel_usage_desc">De stille melding met je huidige gebruik</string>
+    <string name="notif_waiting">Wacht op de eerste update</string>
+    <string name="notif_title">Sessie %1$s · week %2$s</string>
+    <string name="notif_session_resets">Sessie reset %1$s</string>
+    <string name="notif_week_resets">week reset %1$s</string>
+    <string name="notif_refresh_failed">Vernieuwen mislukt om %1$s</string>
+    <string name="updated_at">Bijgewerkt %1$s</string>
+    <string name="refreshing">Vernieuwen…</string>
+    <string name="loading_usage">Je gebruik wordt geladen</string>
+    <string name="resets_at">Reset %1$s</string>
+    <string name="session">Sessie</string>
+    <string name="week">Week</string>
+    <string name="refresh">Vernieuwen</string>
+
+    <!-- Times -->
+    <string name="no_active_session">Nog geen actieve sessie</string>
+    <string name="resets_any_moment">elk moment</string>
+    <string name="dur_m">%1$d min</string>
+    <string name="dur_hm">%1$d u %2$d min</string>
+    <string name="dur_dh">%1$d d %2$d u</string>
+
+    <!-- Errors -->
+    <string name="err_signed_out">Uitgelogd bij claude.ai</string>
+    <string name="err_signed_out_long">claude.ai accepteert de bewaarde inlog niet meer. Log opnieuw in om de cijfers te blijven zien.</string>
+    <string name="err_blocked">claude.ai heeft het verzoek geblokkeerd</string>
+    <string name="err_blocked_long">claude.ai gaf een browsercontrole terug in plaats van je gebruik. Opnieuw inloggen lost dat meestal op.</string>
+    <string name="err_rate_limited">claude.ai vraagt om het rustiger aan te doen</string>
+    <string name="err_rate_limited_long">Te veel verzoeken in korte tijd. De volgende update probeert het opnieuw.</string>
+    <string name="err_network">Geen verbinding met claude.ai</string>
+    <string name="err_network_long">claude.ai was niet bereikbaar. Controleer je internet; de volgende update probeert het opnieuw.</string>
+    <string name="err_no_org">Geen Claude-account gevonden</string>
+    <string name="err_no_org_long">Deze inlog heeft geen account met een Claude-abonnement. Log in met het account waar je abonnement op staat.</string>
+    <string name="err_server">claude.ai had een probleem</string>
+    <string name="err_server_long">claude.ai gaf een foutmelding. De volgende update probeert het opnieuw.</string>
+    <string name="err_format">Gebruik kon niet gelezen worden</string>
+    <string name="err_format_long">claude.ai geeft het gebruik nu anders door. Bewaar het logboek via Instellingen en stuur het op, zodat de app gerepareerd kan worden.</string>
+
+    <!-- Meters and kinds of use -->
+    <string name="meter_opus">Opus deze week</string>
+    <string name="meter_sonnet">Sonnet deze week</string>
+    <string name="meter_apps">Gekoppelde apps deze week</string>
+    <string name="meter_cowork">Cowork deze week</string>
+    <string name="src_code">Claude Code</string>
+    <string name="src_chats">Chats</string>
+    <string name="src_cowork">Cowork</string>
+    <string name="src_other">Overig</string>
+
+    <!-- Sign in -->
+    <string name="sign_in_title">Inloggen bij claude.ai</string>
+    <string name="close">Sluiten</string>
+    <string name="sign_in_elsewhere">Nu op %1$s</string>
+    <string name="back_to_claude">Terug naar claude.ai</string>
+    <string name="sign_in_no_cookie">Nog geen inlog gevonden. Log eerst in op de pagina hierboven.</string>
+    <string name="sign_in_ready">Je bent ingelogd. Tik op Doorgaan.</string>
+    <string name="sign_in_hint">Kies “Continue with email” en typ hier de code uit de e-mail. Inloggen met Google werkt niet binnen apps.</string>
+    <string name="sign_in_continue">Doorgaan</string>
+    <string name="sign_in_done_anyway">Ik ben ingelogd</string>
+    <string name="sign_in_again">Opnieuw inloggen</string>
+    <string name="try_again">Opnieuw proberen</string>
+
+    <!-- Home -->
+    <string name="notif_blocked_banner">De gebruiksmelding is geblokkeerd</string>
+    <string name="fix">Oplossen</string>
+    <string name="this_week">Deze week</string>
+    <string name="no_week_meter">claude.ai gaf geen weeklimiet door.</string>
+    <string name="other_limits">Andere limieten</string>
+    <string name="where_week_went">Waar deze week heen ging</string>
+    <string name="settings">Instellingen</string>
+    <string name="current_session">Huidige sessie</string>
+    <string name="no_session_hint">Geen actieve sessie. Die begint bij je volgende bericht.</string>
+    <string name="resets_in_at">Reset over %1$s · %2$s</string>
+    <string name="of_session_used">van sessie gebruikt</string>
+    <string name="not_started">Nog niet begonnen</string>
+    <string name="week_resets_caption">Reset %1$s · over %2$s</string>
+    <string name="resets_caption">Reset %1$s · over %2$s</string>
+    <string name="share_caption">Aandeel in het gebruik van deze week</string>
+    <string name="level_good">Ruim over</string>
+    <string name="level_warn">Het wordt krap</string>
+    <string name="level_bad">Bijna op de limiet</string>
+    <string name="footer_updated">Bijgewerkt %1$s · vernieuwt elke %2$d min</string>
+    <string name="footer_interval">Vernieuwt elke %1$d min</string>
+
+    <!-- Settings -->
+    <string name="back">Terug</string>
+    <string name="section_account">Account</string>
+    <string name="account_unknown">Nog niet opgezocht</string>
+    <string name="account_switch">Tik om te wisselen · %1$d accounts</string>
+    <string name="account_in_use">Claude-account in gebruik</string>
+    <string name="last_refresh">Laatste update</string>
+    <string name="never">Nog niet</string>
+    <string name="last_refresh_failed">%1$s · %2$s · mislukt: %3$s</string>
+    <string name="last_refresh_ok">%1$s · %2$s · gelukt</string>
+    <string name="sign_in_again_desc">Gebruik dit als claude.ai je heeft uitgelogd</string>
+    <string name="sign_out">Uitloggen</string>
+    <string name="section_refresh">Vernieuwen</string>
+    <string name="refresh_every">Op de achtergrond vernieuwen, elke</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="job_running">Elke %1$d min · wordt nu vernieuwd</string>
+    <string name="job_planned">Elke %1$d min · volgende rond %2$s</string>
+    <string name="job_planned_no_time">Elke %1$d min · ingepland</string>
+    <string name="job_not_planned">Niet ingepland. Log in om achtergrondupdates te starten.</string>
+    <string name="unlock_refresh">Vernieuwen als ik de telefoon ontgrendel</string>
+    <string name="unlock_refresh_desc">Hooguit elke 5 minuten. Werkt zolang Android de app in het geheugen houdt.</string>
+    <string name="battery_title">Op tijd vernieuwen</string>
+    <string name="battery_ok">Toegestaan. Android houdt achtergrondupdates niet tegen.</string>
+    <string name="battery_limited">Android kan updates uitstellen om batterij te sparen. Tik om toe te staan.</string>
+    <string name="section_notification">Melding</string>
+    <string name="notify_title">Gebruik tonen in een melding</string>
+    <string name="notify_blocked">Geblokkeerd door Android. Tik om de meldingsinstellingen te openen.</string>
+    <string name="notify_showing">Aan. Stil, en bijgewerkt bij elke update.</string>
+    <string name="notify_desc">Een stille melding met sessie en week, bijgewerkt bij elke update</string>
+    <string name="open_notification_settings">Meldingsinstellingen openen</string>
+    <string name="section_widget">Widget</string>
+    <string name="add_widget">Widget op het startscherm zetten</string>
+    <string name="add_widget_desc">Sessie en week in één oogopslag, met een vernieuwknop</string>
+    <string name="add_widget_manual">Je launcher kan hem niet vanaf hier toevoegen. Houd het startscherm ingedrukt, tik op Widgets en zoek UsageMeter.</string>
+    <string name="section_app">App</string>
+    <string name="language">Taal</string>
+    <string name="language_desc">English of Nederlands, los van de taal van je telefoon</string>
+    <string name="updates">Updates</string>
+    <string name="updates_desc">Opent de nieuwste versie op GitHub</string>
+    <string name="log_title">Logboek</string>
+    <string name="log_desc">Wat de app deed en wat claude.ai antwoordde. Bewaar het om mee te sturen bij een probleem.</string>
+    <string name="about_endpoints">UsageMeter leest dezelfde cijfers als de gebruikspagina in de instellingen van claude.ai, via de eigen, onofficiële verbindingen van de website. Het kan stoppen met werken als claude.ai iets verandert. Je inlog blijft versleuteld op deze telefoon en gaat alleen naar claude.ai.</string>
+    <string name="version">Versie %1$s</string>
+    <string name="choose_account">Account kiezen</string>
+    <string name="cancel">Annuleren</string>
+    <string name="sign_out_confirm_title">Uitloggen?</string>
+    <string name="sign_out_confirm_text">Dit verwijdert je claude.ai-inlog en de bewaarde cijfers van deze telefoon en stopt de achtergrondupdates.</string>
+    <string name="trigger_unlock">bij ontgrendelen</string>
+    <string name="trigger_widget">via de widget</string>
+    <string name="trigger_background">op de achtergrond</string>
+    <string name="trigger_app">in de app</string>
+    <string name="trigger_account">na accountwissel</string>
+
+    <!-- Log -->
+    <string name="save">Bewaren</string>
+    <string name="log_saved">Bewaard in Downloads/%1$s</string>
+    <string name="log_save_failed">Logboek bewaren mislukt</string>
+    <string name="log_clear">Logboek wissen</string>
+    <string name="log_empty">Nog niets gelogd</string>
+</resources>

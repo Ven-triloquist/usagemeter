@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UsageMeter</string>
+
+    <!-- Widget and notification -->
+    <string name="widget_name">Claude usage</string>
+    <string name="widget_description">Session and week usage with a refresh button</string>
+    <string name="widget_sign_in">Open UsageMeter to sign in</string>
+    <string name="channel_usage">Usage</string>
+    <string name="channel_usage_desc">The silent notification that shows your current usage</string>
+    <string name="notif_waiting">Waiting for the first refresh</string>
+    <string name="notif_title">Session %1$s · week %2$s</string>
+    <string name="notif_session_resets">Session resets %1$s</string>
+    <string name="notif_week_resets">week resets %1$s</string>
+    <string name="notif_refresh_failed">Couldn’t refresh at %1$s</string>
+    <string name="updated_at">Updated %1$s</string>
+    <string name="refreshing">Refreshing…</string>
+    <string name="loading_usage">Loading your usage</string>
+    <string name="resets_at">Resets %1$s</string>
+    <string name="session">Session</string>
+    <string name="week">Week</string>
+    <string name="refresh">Refresh</string>
+
+    <!-- Times -->
+    <string name="no_active_session">No active session yet</string>
+    <string name="resets_any_moment">any moment</string>
+    <string name="dur_m">%1$dm</string>
+    <string name="dur_hm">%1$dh %2$dm</string>
+    <string name="dur_dh">%1$dd %2$dh</string>
+
+    <!-- Errors -->
+    <string name="err_signed_out">Signed out of claude.ai</string>
+    <string name="err_signed_out_long">claude.ai no longer accepts the saved sign-in. Sign in again to keep the numbers coming.</string>
+    <string name="err_blocked">claude.ai blocked the request</string>
+    <string name="err_blocked_long">claude.ai answered with a browser check instead of your usage. Signing in again usually clears it.</string>
+    <string name="err_rate_limited">claude.ai asked to slow down</string>
+    <string name="err_rate_limited_long">Too many requests in a short time. The next refresh tries again.</string>
+    <string name="err_network">No connection to claude.ai</string>
+    <string name="err_network_long">Couldn’t reach claude.ai. Check your internet; the next refresh tries again.</string>
+    <string name="err_no_org">No Claude account found</string>
+    <string name="err_no_org_long">This sign-in has no Claude plan account. Sign in with the account that has your plan.</string>
+    <string name="err_server">claude.ai had a problem</string>
+    <string name="err_server_long">claude.ai answered with an error. The next refresh tries again.</string>
+    <string name="err_format">Couldn’t read the usage</string>
+    <string name="err_format_long">claude.ai changed how it reports usage. Save the log in Settings and send it over, so the app can be fixed.</string>
+
+    <!-- Meters and kinds of use -->
+    <string name="meter_opus">Opus this week</string>
+    <string name="meter_sonnet">Sonnet this week</string>
+    <string name="meter_apps">Connected apps this week</string>
+    <string name="meter_cowork">Cowork this week</string>
+    <string name="src_code">Claude Code</string>
+    <string name="src_chats">Chats</string>
+    <string name="src_cowork">Cowork</string>
+    <string name="src_other">Other</string>
+
+    <!-- Sign in -->
+    <string name="sign_in_title">Sign in to claude.ai</string>
+    <string name="close">Close</string>
+    <string name="sign_in_elsewhere">Now on %1$s</string>
+    <string name="back_to_claude">Back to claude.ai</string>
+    <string name="sign_in_no_cookie">No sign-in found yet. Finish signing in on the page above first.</string>
+    <string name="sign_in_ready">You’re signed in. Tap Continue.</string>
+    <string name="sign_in_hint">Use “Continue with email” and type the code from the email here. Google sign-in doesn’t work inside apps.</string>
+    <string name="sign_in_continue">Continue</string>
+    <string name="sign_in_done_anyway">I’m signed in</string>
+    <string name="sign_in_again">Sign in again</string>
+    <string name="try_again">Try again</string>
+
+    <!-- Home -->
+    <string name="notif_blocked_banner">The usage notification is blocked</string>
+    <string name="fix">Fix</string>
+    <string name="this_week">This week</string>
+    <string name="no_week_meter">claude.ai didn’t report a weekly limit.</string>
+    <string name="other_limits">Other limits</string>
+    <string name="where_week_went">Where this week went</string>
+    <string name="settings">Settings</string>
+    <string name="current_session">Current session</string>
+    <string name="no_session_hint">No active session. It starts with your next message.</string>
+    <string name="resets_in_at">Resets in %1$s · %2$s</string>
+    <string name="of_session_used">of session used</string>
+    <string name="not_started">Not started yet</string>
+    <string name="week_resets_caption">Resets %1$s · in %2$s</string>
+    <string name="resets_caption">Resets %1$s · in %2$s</string>
+    <string name="share_caption">Share of this week’s use</string>
+    <string name="level_good">Plenty left</string>
+    <string name="level_warn">Getting close</string>
+    <string name="level_bad">Almost at the limit</string>
+    <string name="footer_updated">Updated %1$s · refreshes every %2$d min</string>
+    <string name="footer_interval">Refreshes every %1$d min</string>
+
+    <!-- Settings -->
+    <string name="back">Back</string>
+    <string name="section_account">Account</string>
+    <string name="account_unknown">Not looked up yet</string>
+    <string name="account_switch">Tap to switch · %1$d accounts</string>
+    <string name="account_in_use">Claude account in use</string>
+    <string name="last_refresh">Last refresh</string>
+    <string name="never">Not yet</string>
+    <string name="last_refresh_failed">%1$s · %2$s · failed: %3$s</string>
+    <string name="last_refresh_ok">%1$s · %2$s · worked</string>
+    <string name="sign_in_again_desc">Use this when claude.ai has signed you out</string>
+    <string name="sign_out">Sign out</string>
+    <string name="section_refresh">Refreshing</string>
+    <string name="refresh_every">Refresh in the background every</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="job_running">Every %1$d min · refreshing now</string>
+    <string name="job_planned">Every %1$d min · next around %2$s</string>
+    <string name="job_planned_no_time">Every %1$d min · planned</string>
+    <string name="job_not_planned">Not planned. Sign in to start background refreshes.</string>
+    <string name="unlock_refresh">Refresh when I unlock the phone</string>
+    <string name="unlock_refresh_desc">At most every 5 minutes. Works while Android keeps the app in memory.</string>
+    <string name="battery_title">Refresh on time</string>
+    <string name="battery_ok">Allowed. Android won’t hold back background refreshes.</string>
+    <string name="battery_limited">Android may delay refreshes to save battery. Tap to allow.</string>
+    <string name="section_notification">Notification</string>
+    <string name="notify_title">Show usage in a notification</string>
+    <string name="notify_blocked">Blocked by Android. Tap to open the notification settings.</string>
+    <string name="notify_showing">On. Silent, and updated at every refresh.</string>
+    <string name="notify_desc">A silent notification with session and week, updated at every refresh</string>
+    <string name="open_notification_settings">Open notification settings</string>
+    <string name="section_widget">Widget</string>
+    <string name="add_widget">Add widget to home screen</string>
+    <string name="add_widget_desc">Session and week at a glance, with a refresh button</string>
+    <string name="add_widget_manual">Your launcher can’t add it from here. Long-press the home screen, tap Widgets and look for UsageMeter.</string>
+    <string name="section_app">App</string>
+    <string name="language">Language</string>
+    <string name="language_desc">English or Nederlands, separate from the phone’s language</string>
+    <string name="updates">Updates</string>
+    <string name="updates_desc">Opens the latest release on GitHub</string>
+    <string name="log_title">Log</string>
+    <string name="log_desc">What the app did and what claude.ai answered. Save it to send with a bug report.</string>
+    <string name="about_endpoints">UsageMeter reads the same numbers as the Usage page in claude.ai’s settings, through the website’s own unofficial connections. It may stop working when claude.ai changes. Your sign-in stays encrypted on this phone and is only ever sent to claude.ai.</string>
+    <string name="version">Version %1$s</string>
+    <string name="choose_account">Choose account</string>
+    <string name="cancel">Cancel</string>
+    <string name="sign_out_confirm_title">Sign out?</string>
+    <string name="sign_out_confirm_text">This removes your claude.ai sign-in and the saved numbers from this phone, and stops background refreshes.</string>
+    <string name="trigger_unlock">on unlock</string>
+    <string name="trigger_widget">from the widget</string>
+    <string name="trigger_background">in the background</string>
+    <string name="trigger_app">in the app</string>
+    <string name="trigger_account">after switching account</string>
+
+    <!-- Log -->
+    <string name="save">Save</string>
+    <string name="log_saved">Saved to Downloads/%1$s</string>
+    <string name="log_save_failed">Couldn’t save the log</string>
+    <string name="log_clear">Clear log</string>
+    <string name="log_empty">Nothing logged yet</string>
+</resources>

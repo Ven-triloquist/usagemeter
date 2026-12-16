@@ -162,6 +162,7 @@
     <string name="allow_installs_button">Allow updates</string>
     <string name="open_github">Release notes on GitHub</string>
     <string name="update_banner">UsageMeter %1$s is available</string>
+    <string name="channel_update_progress">Update downloads</string>
     <string name="channel_updates">Updates</string>
     <string name="update_dialog_title">Update available</string>
     <string name="update_dialog_text">Version %1$s is ready to install.</string>

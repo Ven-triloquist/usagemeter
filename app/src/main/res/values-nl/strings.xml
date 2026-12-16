@@ -160,6 +160,7 @@
     <string name="allow_installs_button">Updates toestaan</string>
     <string name="open_github">Releaseopmerkingen op GitHub</string>
     <string name="update_banner">UsageMeter %1$s is beschikbaar</string>
+    <string name="channel_update_progress">Updates downloaden</string>
     <string name="channel_updates">Updates</string>
     <string name="update_dialog_title">Update beschikbaar</string>
     <string name="update_dialog_text">Versie %1$s staat klaar om te installeren.</string>

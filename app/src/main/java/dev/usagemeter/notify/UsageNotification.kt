@@ -29,6 +29,7 @@ object UsageNotification {
     private const val ID = 1
     private const val CHANNEL_UPDATES = "updates"
     private const val UPDATE_ID = 2
+    private const val CHANNEL_PROGRESS = "update-progress"
 
     fun createChannel(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
@@ -38,6 +39,10 @@ object UsageNotification {
         nm.createNotificationChannel(channel)
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_UPDATES, ctx.getString(R.string.channel_updates), NotificationManager.IMPORTANCE_DEFAULT)
+        )
+        // Quiet channel for the download progress, so a running update never makes a sound.
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_PROGRESS, ctx.getString(R.string.channel_update_progress), NotificationManager.IMPORTANCE_LOW)
         )
     }
 
@@ -72,13 +77,12 @@ object UsageNotification {
     /** Silent progress while an update downloads, so it's fine to leave the app meanwhile. */
     fun updateProgress(ctx: Context, version: String, percent: Int) {
         val nm = poster(ctx) ?: return
-        val n = Notification.Builder(ctx, CHANNEL_UPDATES)
+        val n = Notification.Builder(ctx, CHANNEL_PROGRESS)
             .setSmallIcon(R.drawable.ic_stat_meter)
             .setContentTitle(ctx.getString(R.string.downloading_update, version, percent))
             .setProgress(100, percent, false)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setSilent(true)
             .setShowWhen(false)
             .setContentIntent(openUpdates(ctx))
             .build()

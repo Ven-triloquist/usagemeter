@@ -55,8 +55,12 @@ jobs:
           "$APKSIGNER" verify --print-certs "UsageMeter-$VERSION.apk" | tee certs.txt
           grep -qi "58a8ccb7bc7831cc002daf43ae3f5097bdb81ab657e56fdd372f1517ae25432c" certs.txt
 
+      # Optional copy; the release below is what counts. Don't fail when the account's
+      # artifact storage is full, and keep it short so it doesn't fill up.
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
+          retention-days: 3
           name: UsageMeter-${{ env.VERSION }}
           path: UsageMeter-${{ env.VERSION }}.apk
 

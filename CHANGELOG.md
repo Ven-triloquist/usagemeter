@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2
+- **Settings no longer jumps**: tapping Check for updates at the bottom of Settings used to move the Updates section, and the whole screen, to the top when it found a new version. It now stays where you tapped.
+
 ## 0.2.1
 - **One tap to update**: Update now in the pop-up, on the home screen or in Settings starts the download straight away. You can keep using the phone; a silent notification shows the progress.
 - **Install prompt comes to you**: when the download is done, Android asks you to install. If you were in another app, a “Tap to install” notification opens it.

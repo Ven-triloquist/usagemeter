@@ -134,9 +134,13 @@ fun SettingsScreen(onBack: () -> Unit, onLog: () -> Unit, onSignIn: () -> Unit, 
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { pad ->
-        val upState = Updater.state.value
-        val updateFirst = upState is Updater.State.Available || upState is Updater.State.Downloading ||
-            upState == Updater.State.Installing
+        // Decided once per visit: an update already waiting when Settings opens goes to the top, so
+        // the notification lands on it. It never moves while you're here; before 0.2.2 a check from the
+        // bottom moved the section up and the whole list jumped along with it.
+        val updateFirst = remember {
+            val s = Updater.state.value
+            s is Updater.State.Available || s is Updater.State.Downloading || s == Updater.State.Installing
+        }
         LazyColumn(contentPadding = pad) {
             // A waiting update goes to the top, so "Update now" from the pop-up or notification lands on it.
             if (updateFirst) {

@@ -159,7 +159,7 @@ fun HomeScreen(onSettings: () -> Unit, onSignIn: () -> Unit) {
                 item(key = "error-banner") {
                     Banner(
                         text = errorShort(ctx, error),
-                        action = stringResource(if (needsSignIn(error)) R.string.sign_in_again else R.string.try_again),
+                        action = stringResource(fixAction(error)),
                         onAction = if (needsSignIn(error)) onSignIn else refresh,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
                     )
@@ -240,7 +240,7 @@ fun HomeScreen(onSettings: () -> Unit, onSignIn: () -> Unit) {
                     ErrorState(
                         title = errorShort(ctx, error),
                         body = errorLong(ctx, error),
-                        action = stringResource(if (needsSignIn(error)) R.string.sign_in_again else R.string.try_again),
+                        action = stringResource(fixAction(error)),
                         onAction = if (needsSignIn(error)) onSignIn else refresh,
                     )
                 }

@@ -32,7 +32,7 @@
     <string name="err_signed_out">Signed out of claude.ai</string>
     <string name="err_signed_out_long">claude.ai no longer accepts the saved sign-in. Sign in again to keep the numbers coming.</string>
     <string name="err_blocked">claude.ai blocked the request</string>
-    <string name="err_blocked_long">claude.ai answered with a browser check instead of your usage. Signing in again usually clears it.</string>
+    <string name="err_blocked_long">claude.ai answered with a browser check, and the app couldn’t get past it by itself. Open claude.ai, wait until the page has loaded and tap Continue.</string>
     <string name="err_rate_limited">claude.ai asked to slow down</string>
     <string name="err_rate_limited_long">Too many requests in a short time. The next refresh tries again.</string>
     <string name="err_network">No connection to claude.ai</string>
@@ -64,6 +64,7 @@
     <string name="sign_in_hint">Use “Continue with email” and type the code from the email here. Google sign-in doesn’t work inside apps.</string>
     <string name="sign_in_continue">Continue</string>
     <string name="sign_in_done_anyway">I’m signed in</string>
+    <string name="open_claude">Open claude.ai</string>
     <string name="sign_in_again">Sign in again</string>
     <string name="try_again">Try again</string>
 

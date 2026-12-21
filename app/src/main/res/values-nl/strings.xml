@@ -30,7 +30,7 @@
     <string name="err_signed_out">Uitgelogd bij claude.ai</string>
     <string name="err_signed_out_long">claude.ai accepteert de bewaarde inlog niet meer. Log opnieuw in om de cijfers te blijven zien.</string>
     <string name="err_blocked">claude.ai heeft het verzoek geblokkeerd</string>
-    <string name="err_blocked_long">claude.ai gaf een browsercontrole terug in plaats van je gebruik. Opnieuw inloggen lost dat meestal op.</string>
+    <string name="err_blocked_long">claude.ai gaf een browsercontrole terug en de app kwam er zelf niet langs. Open claude.ai, wacht tot de pagina geladen is en tik op Doorgaan.</string>
     <string name="err_rate_limited">claude.ai vraagt om het rustiger aan te doen</string>
     <string name="err_rate_limited_long">Te veel verzoeken in korte tijd. De volgende update probeert het opnieuw.</string>
     <string name="err_network">Geen verbinding met claude.ai</string>
@@ -62,6 +62,7 @@
     <string name="sign_in_hint">Kies “Continue with email” en typ hier de code uit de e-mail. Inloggen met Google werkt niet binnen apps.</string>
     <string name="sign_in_continue">Doorgaan</string>
     <string name="sign_in_done_anyway">Ik ben ingelogd</string>
+    <string name="open_claude">claude.ai openen</string>
     <string name="sign_in_again">Opnieuw inloggen</string>
     <string name="try_again">Opnieuw proberen</string>
 

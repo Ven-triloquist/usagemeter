@@ -121,6 +121,13 @@ fun errorLong(ctx: Context, e: RefreshError): String = ctx.getString(
 )
 
 /** Errors that only a new sign-in fixes. */
+/** The fix button for an error. Blocked: the browser fallback failed, so Cloudflare wants a person on claude.ai. */
+fun fixAction(e: RefreshError?): Int = when {
+    e == RefreshError.BLOCKED -> R.string.open_claude
+    needsSignIn(e) -> R.string.sign_in_again
+    else -> R.string.try_again
+}
+
 fun needsSignIn(e: RefreshError?) = e == RefreshError.SIGNED_OUT || e == RefreshError.BLOCKED || e == RefreshError.NO_ORG
 
 private val knownMeters = mapOf(

@@ -15,6 +15,7 @@ import dev.usagemeter.data.UsageStore
 import dev.usagemeter.net.ClaudeClient
 import dev.usagemeter.net.HttpResult
 import dev.usagemeter.net.NotSignedInException
+import dev.usagemeter.net.WebFetch
 import dev.usagemeter.notify.UsageNotification
 import dev.usagemeter.widget.UsageWidget
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -58,7 +59,7 @@ object Refresher {
         }
         AppLog.add("Refresh ($trigger) · ${conditions(ctx)}")
         val error = try {
-            fetch(retried = false)
+            fetch(ctx, retried = false)
         } catch (e: NotSignedInException) {
             RefreshError.SIGNED_OUT
         } catch (e: IOException) {
@@ -76,13 +77,13 @@ object Refresher {
         return error
     }
 
-    private suspend fun fetch(retried: Boolean): RefreshError? {
+    private suspend fun fetch(ctx: Context, retried: Boolean): RefreshError? {
         var org = UsageStore.state.value.orgUuid
         if (org == null) {
-            loadOrgs()?.let { return it }
+            loadOrgs(ctx)?.let { return it }
             org = UsageStore.state.value.orgUuid ?: return RefreshError.NO_ORG
         }
-        val r = ClaudeClient.get("/api/organizations/$org/usage")
+        val r = get(ctx, "/api/organizations/$org/usage")
         AppLog.add("Usage: HTTP ${r.code} in ${r.millis} ms")
         val err = classify(r)
         if (err != null) {
@@ -90,7 +91,7 @@ object Refresher {
             if (!retried && (err == RefreshError.NO_ORG || err == RefreshError.SIGNED_OUT)) {
                 AppLog.add("Looking up the account again")
                 UsageStore.forgetOrg()
-                return fetch(retried = true)
+                return fetch(ctx, retried = true)
             }
             return err
         }
@@ -109,8 +110,8 @@ object Refresher {
         return null
     }
 
-    private suspend fun loadOrgs(): RefreshError? {
-        val r = ClaudeClient.get("/api/organizations")
+    private suspend fun loadOrgs(ctx: Context): RefreshError? {
+        val r = get(ctx, "/api/organizations")
         AppLog.add("Accounts: HTTP ${r.code} in ${r.millis} ms")
         classify(r)?.let {
             AppLog.add("Accounts answer: ${oneLine(r.body, 300)}")
@@ -125,6 +126,18 @@ object Refresher {
         )
         UsageStore.saveOrgs(orgs, chosen)
         return if (chosen == null) RefreshError.NO_ORG else null
+    }
+
+    /** Plain request first; if Cloudflare's check page answers, the same request through a browser. */
+    private suspend fun get(ctx: Context, path: String): HttpResult {
+        val r = ClaudeClient.get(path)
+        if (!r.looksLikeChallenge) return r
+        AppLog.add("Cloudflare check page (HTTP ${r.code}); trying through the browser")
+        val w = runCatching { WebFetch.get(ctx, path) }
+            .onFailure { AppLog.add("Browser failed: ${it.javaClass.simpleName} ${it.message}") }
+            .getOrNull()
+        AppLog.add(if (w != null) "Browser got through in ${w.millis} ms" else "Browser didn't get through either")
+        return w ?: r
     }
 
     private fun classify(r: HttpResult): RefreshError? = when {

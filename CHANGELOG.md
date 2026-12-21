@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+- **Gets past claude.ai’s browser check**: when claude.ai answers with its “checking your browser” page instead of your usage, the app now repeats the request in an invisible browser that passes the check, so the numbers keep updating.
+- **Right button when blocked**: if even that doesn’t get through, the banner now says Open claude.ai instead of Sign in again, because your sign-in is fine. Let the page load, then tap Continue.
+
 ## 0.2.2
 - **Settings no longer jumps**: tapping Check for updates at the bottom of Settings used to move the Updates section, and the whole screen, to the top when it found a new version. It now stays where you tapped.
 
